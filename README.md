@@ -26,7 +26,11 @@ build refuses to start without a mainnet token address and an RPC provider addre
 
 **Never put a private key in a `VITE_` setting.** Vite publishes those values in the site's code.
 
-## Launch tool
+## Full launch
+
+The [launch folder](launch/README.md) holds the full mainnet launch tool and the reviewer's guide. It has not been run on mainnet.
+
+## Token-only script
 
 `scripts/launch-token.mjs` creates the final token: 1 billion coins, minting permanently
 off, no freezing. It only simulates unless you add `--send`, and uses Devnet by default.

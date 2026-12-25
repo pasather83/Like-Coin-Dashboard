@@ -1,0 +1,15 @@
+{
+  "network": "devnet",
+  "launchWallet": "launch-wallet.json",
+  "tokenDetails": "https://gladtip.com/token.json",
+  "startDate": "2027-01-31",
+  "founders": {
+    "Philip": "PHILIP_WALLET_ADDRESS",
+    "Barney": "BARNEY_WALLET_ADDRESS",
+    "Robbie": "ROBBIE_WALLET_ADDRESS"
+  },
+  "signedOff": {
+    "independentReview": "",
+    "lawyer": ""
+  }
+}
