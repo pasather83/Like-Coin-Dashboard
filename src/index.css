@@ -12,55 +12,51 @@
 
 :root {
   color-scheme: light;
-  --page: #edf0f4;
-  --surface: #ffffff;
-  --ink: #12151c;
-  --muted: #565e6d;
-  --line: #d5dae2;
-  --cobalt: #2b3fff;
-  --on-cobalt: #ffffff;
-  --yellow: #ffd400;
+  --page: #f3f5f8; --surface: #ffffff; --raised: #eceff4; --line: #dde2ea;
+  --ink: #0f131b; --muted: #5a6474; --yellow: #ffd400;
+  --up: #0a7a4b; --up-soft: #dcf5e8; --down: #c2293d; --warn: #7a5200; --warn-soft: #fff0bf;
 }
 .dark {
   color-scheme: dark;
-  --page: #0e1118;
-  --surface: #191d27;
-  --ink: #f1f3f8;
-  --muted: #a3abbb;
-  --line: #303645;
-  --cobalt: #93a0ff;
-  --on-cobalt: #0e1118;
+  --page: #0b0d12; --surface: #12151d; --raised: #1a1f2a; --line: #222836;
+  --ink: #eef1f6; --muted: #8f99ab;
+  --up: #45d08f; --up-soft: #12312a; --down: #ff7285; --warn: #ffd45c; --warn-soft: #2f2812;
 }
 
 body { min-height: 100vh; background: var(--page); color: var(--ink); font-family: var(--font-sans); }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
-a, button, input, summary { outline-offset: 3px; }
-:focus-visible { outline: 3px solid var(--cobalt); }
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+html:not(.dark) :focus-visible { outline-color: var(--ink); }
 
 @layer components {
-  .panel { min-width: 0; border-radius: 2rem; background: var(--surface); padding: clamp(1.4rem, 3vw, 2.25rem); }
+  .panel { min-width: 0; border-radius: 1rem; border: 1px solid var(--line); background: var(--surface); padding: 1.15rem; }
   .muted { color: var(--muted); }
-  .title { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 750; line-height: 1.05; letter-spacing: -0.02em; }
-  .field {
-    width: 100%; min-height: 3.5rem; border-radius: 1rem; border: 1.5px solid var(--line);
-    background: var(--page); padding: 0 1.1rem; font-size: 1.05rem;
-  }
-  .button {
-    display: inline-flex; min-height: 3.5rem; align-items: center; justify-content: center; border-radius: 1.1rem;
-    padding: 0 1.5rem; font-weight: 700; cursor: pointer; transition: transform .35s var(--ease-spring);
-  }
-  .button:active { transform: scale(.96); }
+  .heading { font-size: 1.1rem; font-weight: 650; }
+  .page-title { font-size: 1.9rem; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; }
+  .field { width: 100%; min-height: 3.25rem; border-radius: .75rem; border: 1px solid var(--line); background: var(--page); padding: 0 1rem; }
+  .button { display: inline-flex; min-height: 3.25rem; align-items: center; justify-content: center; border-radius: .75rem; padding: 0 1.25rem; font-weight: 650; cursor: pointer; }
   .button:disabled { cursor: not-allowed; opacity: .5; }
-  .button-main { background: var(--cobalt); color: var(--on-cobalt); }
-  .button-quiet { border: 1.5px solid var(--line); }
+  .button-main { background: var(--yellow); color: #0b0d12; font-size: 1.05rem; }
+  .button-main:hover:not(:disabled) { background: #ffe04d; }
+  .button-quiet { background: var(--raised); }
+  .chip { min-height: 2.5rem; min-width: 3rem; cursor: pointer; border-radius: .6rem; color: var(--muted); font-weight: 600; }
+  .chip[aria-pressed="true"] { background: var(--raised); color: var(--ink); }
+
+  /* Side menu on desktop, bottom bar on phones. */
+  .nav { position: fixed; inset: auto 0 0; z-index: 20; display: flex; border-top: 1px solid var(--line); background: var(--surface); padding-bottom: env(safe-area-inset-bottom); }
+  .nav-link { display: flex; flex: 1; flex-direction: column; align-items: center; gap: .15rem; padding: .6rem; color: var(--muted); font-size: .85rem; font-weight: 550; }
+  .nav-link[aria-current] { color: var(--ink); }
+  @media (min-width: 48rem) {
+    .nav { position: sticky; top: 0; height: 100vh; flex-direction: column; gap: .15rem; border-top: 0; border-right: 1px solid var(--line); padding: 1rem .65rem; }
+    .nav-link { flex: none; flex-direction: row; gap: .7rem; border-radius: .6rem; padding: .7rem .75rem; font-size: 1rem; }
+    .nav-link:hover, .nav-link[aria-current] { background: var(--raised); color: var(--ink); }
+  }
 }
 
-/* Hero: a thumb you can actually press. */
-.hero { background: var(--yellow); color: #12151c; border-radius: 2.25rem; overflow: hidden; }
-.hero-title { font-size: clamp(3.4rem, 10.5vw, 9rem); font-weight: 850; line-height: .86; letter-spacing: -0.03em; }
+/* A thumb you can actually press. */
 .thumb { position: relative; display: grid; place-items: center; cursor: pointer; touch-action: manipulation; user-select: none; }
-.thumb:focus-visible { outline-color: #12151c; border-radius: 2rem; }
-.thumb svg { width: min(100%, 24rem); transform: rotate(-9deg); transform-origin: 40% 85%; transition: transform .55s var(--ease-spring); }
+.thumb:focus-visible { outline-color: #0b0d12; border-radius: 2rem; }
+.thumb svg { width: 9rem; transform: rotate(-9deg); transform-origin: 40% 85%; transition: transform .55s var(--ease-spring); }
 .thumb:hover svg { transform: rotate(-3deg); }
 .thumb:active svg { transform: rotate(-20deg) scale(.9); transition-duration: .08s; }
 .pop {
@@ -79,5 +75,5 @@ a, button, input, summary { outline-offset: 3px; }
 /* The wallet library ships its own button and dialog styles. */
 .wallet-adapter-dropdown .wallet-adapter-button-trigger,
 .wallet-adapter-dropdown .wallet-adapter-button-trigger:not([disabled]):hover {
-  height: 3rem; border-radius: 1rem; background: var(--ink); color: var(--page); font-family: var(--font-sans); padding: 0 1.1rem;
+  height: 2.75rem; border-radius: .75rem; background: var(--raised); color: var(--ink); font-family: var(--font-sans); font-size: 1rem; padding: 0 1rem;
 }

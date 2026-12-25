@@ -3,7 +3,7 @@ import { useConnection, useWallet } from '@solana/wallet-adapter-react'
 import { useWalletModal } from '@solana/wallet-adapter-react-ui'
 import { toast } from 'react-toastify'
 import { explorerUrl } from '../config'
-import { buildTransfer, parseRecipient } from '../services/likeToken'
+import { buildTransfer, parseRecipient } from '../services/token'
 import { formatAmount, parseAmount } from '../utils/amount'
 import { readTipLink } from '../utils/tipLink'
 
@@ -11,7 +11,7 @@ const TxLink = ({ signature, children }) => (
   <a href={explorerUrl('tx', signature)} target="_blank" rel="noreferrer">{children}</a>
 )
 
-export const SendLike = ({ balance, decimals, onSent }) => {
+export const SendTip = ({ balance, decimals, onSent }) => {
   const { connection } = useConnection()
   const { publicKey, sendTransaction } = useWallet()
   const { setVisible } = useWalletModal()
@@ -34,7 +34,7 @@ export const SendLike = ({ balance, decimals, onSent }) => {
     try {
       const recipient = parseRecipient(to, publicKey)
       const raw = parseAmount(amount, decimals)
-      if (raw > balance) throw new Error('You do not have that much LIKE.')
+      if (raw > balance) throw new Error('You do not have that much GLADTIP.')
 
       const latest = await connection.getLatestBlockhash()
       const tx = buildTransfer(publicKey, recipient, raw, decimals)
@@ -44,7 +44,7 @@ export const SendLike = ({ balance, decimals, onSent }) => {
       const result = await connection.confirmTransaction({ signature, ...latest }, 'confirmed')
       if (result.value.err) throw new Error('Solana rejected the transfer.')
 
-      toast.success(<TxLink signature={signature}>LIKE sent. View the transfer</TxLink>)
+      toast.success(<TxLink signature={signature}>Tip sent. View the transfer</TxLink>)
       setTo('')
       setAmount('')
       onSent()
@@ -62,11 +62,11 @@ export const SendLike = ({ balance, decimals, onSent }) => {
   }
 
   return (
-    <form ref={form} onSubmit={submit} className="panel grid content-start gap-5" id="send">
-      <h2 className="title">Send a tip</h2>
+    <form ref={form} onSubmit={submit} className="panel grid content-start gap-4" id="send">
+      <h2 className="heading">Send a tip</h2>
       {link.invalid && <p role="alert" className="font-medium">This tip link has an invalid wallet address. Ask the person for a new one.</p>}
       {link.to && link.to === to && (
-        <p className="rounded-2xl bg-(--yellow) p-4 font-medium text-[#12151c]">
+        <p className="rounded-2xl bg-(--yellow) p-4 font-medium text-[#0b0d12]">
           A tip link filled this in. Check this address belongs to the person you mean to tip:
           <span className="mt-1 block break-all font-bold">{link.to}</span>
         </p>
@@ -77,13 +77,13 @@ export const SendLike = ({ balance, decimals, onSent }) => {
       </label>
       <label className="grid gap-2 font-medium">
         <span className="flex justify-between gap-4">
-          Amount of LIKE
+          Amount of GLADTIP
           {publicKey && ready && <span className="muted">You have {formatAmount(balance, decimals)}</span>}
         </span>
         <input className="field" value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" autoComplete="off" required />
       </label>
       <button className="button button-main" formNoValidate={!publicKey} disabled={sending || (publicKey && (!ready || balance === 0n))}>
-        {!publicKey ? 'Connect a wallet to send' : sending ? 'Waiting for confirmation…' : balance === 0n ? 'You have no LIKE yet' : 'Send LIKE'}
+        {!publicKey ? 'Connect a wallet to send' : sending ? 'Waiting for confirmation…' : balance === 0n ? 'You have no GLADTIP yet' : 'Send tip'}
       </button>
       <p className="muted text-sm">You approve every tip in your own wallet. Solana charges a small fee in SOL.</p>
     </form>

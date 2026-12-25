@@ -1,9 +1,9 @@
 {
-  "name": "like-coin-dashboard",
+  "name": "gladtip",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "🚀 Like Coin Dashboard - Real-time UI to claim LIKE tokens and track wallet balance on Solana Devnet. Powered by Phantom wallet integration.",
+  "description": "Gladtip: tip people on Solana from your own wallet.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

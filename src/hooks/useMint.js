@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useConnection } from '@solana/wallet-adapter-react'
 import { getMint } from '@solana/spl-token'
-import { LIKE_MINT } from '../config'
+import { TOKEN_MINT } from '../config'
 
 export const useMint = () => {
   const { connection } = useConnection()
@@ -9,7 +9,7 @@ export const useMint = () => {
 
   useEffect(() => {
     let active = true
-    getMint(connection, LIKE_MINT)
+    getMint(connection, TOKEN_MINT)
       .then((mint) => active && setState({ mint, error: false }))
       .catch((err) => {
         console.error('Could not load the token:', err)

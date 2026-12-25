@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useWallet } from '@solana/wallet-adapter-react'
 import { toast } from 'react-toastify'
-import { parseRecipient } from '../services/likeToken'
+import { parseRecipient } from '../services/token'
 import { parseAmount } from '../utils/amount'
 import { makeTipLink } from '../utils/tipLink'
 
@@ -33,15 +33,15 @@ export const TipLink = () => {
   }
 
   return (
-    <form onSubmit={create} className="panel grid content-start gap-5">
-      <h2 className="title">Get tipped</h2>
+    <form onSubmit={create} className="panel grid content-start gap-4">
+      <h2 className="heading">Get tipped</h2>
       <p className="muted">Make a link for your bio or posts. It opens this page with your address filled in.</p>
       <label className="grid gap-2 font-medium">
-        Your wallet address
+        Your wallet
         <input className="field" value={address} onChange={(e) => { setTyped(e.target.value); setLink('') }} autoComplete="off" spellCheck="false" required />
       </label>
       <label className="grid gap-2 font-medium">
-        Suggested amount (optional)
+        Amount (optional)
         <input className="field" value={amount} onChange={(e) => { setAmount(e.target.value); setLink('') }} inputMode="decimal" autoComplete="off" />
       </label>
       <button className="button button-quiet">Copy my tip link</button>

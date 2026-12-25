@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useConnection, useWallet } from '@solana/wallet-adapter-react'
-import { fetchBalance, fetchTransfers } from '../services/likeToken'
+import { fetchBalance, fetchTransfers } from '../services/token'
 
 const EMPTY = { balance: null, transfers: [], balanceError: false, transfersError: false }
 
-export const useLikeWallet = () => {
+export const useTokenWallet = () => {
   const { connection } = useConnection()
   const { publicKey } = useWallet()
   const [state, setState] = useState(EMPTY)

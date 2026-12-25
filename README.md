@@ -1,17 +1,17 @@
-<img src="./public/like-coin-banner.png" alt="Like Coin Banner" width="100%" />
+# Gladtip
 
-# Like Coin (Solana)
-
-LIKE is a token on Solana for tipping people whose posts, work and ideas you enjoy.
-The site currently runs on **Devnet**, where tokens have no value.
+Gladtip is a token on Solana for tipping people whose posts, work and ideas you enjoy.
+The site currently runs on **Devnet**, where tokens have no value
+and the test token still carries its old name, LIKE.
 
 ## What the site does
 
 - Connects a visitor's own Solana wallet
-- Shows their LIKE balance and recent transfers
-- Sends LIKE to another wallet, approved in the visitor's wallet
+- Shows their balance and recent transfers
+- Sends a tip to another wallet, approved in the visitor's wallet
 - Creates tip links that open the site with a wallet address filled in
 - Shows supply, minting and freezing status read live from Solana
+- Shows holders, token safety and live Solana prices (Jupiter and GeckoTerminal)
 
 ## Run it
 
@@ -26,3 +26,9 @@ See `.env.example`. With no settings it uses the Devnet test token. The mainnet
 build refuses to start without a mainnet token address and an RPC provider address.
 
 **Never put a private key in a `VITE_` setting.** Vite publishes those values in the site's code.
+
+## Launch tool
+
+`scripts/launch-token.mjs` creates the final token: 1 billion coins, minting permanently
+off, no freezing. It only simulates unless you add `--send`, and uses Devnet by default.
+Keep the wallet file outside this repository.

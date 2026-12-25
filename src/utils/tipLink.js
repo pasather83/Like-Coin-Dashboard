@@ -1,4 +1,4 @@
-import { parseRecipient } from '../services/likeToken'
+import { parseRecipient } from '../services/token'
 
 export const makeTipLink = (address, amount) => {
   const url = new URL(window.location.origin)

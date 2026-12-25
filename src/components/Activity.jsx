@@ -5,9 +5,9 @@ export const Activity = ({ wallet, mint }) => {
   const { balance, transfers, balanceError, transfersError, refresh } = wallet
 
   return (
-    <section className="panel md:col-span-2">
-      <h2 className="title">Your LIKE</h2>
-      <p className="mt-3 font-display text-5xl font-extrabold break-all" aria-live="polite">
+    <section className="panel">
+      <h2 className="heading">Your GLADTIP</h2>
+      <p className="mt-3 font-display text-3xl font-bold tabular-nums break-all" aria-live="polite">
         {balanceError ? 'Unavailable' : balance === null || !mint ? 'Loading…' : formatAmount(balance, mint.decimals)}
       </p>
       {(balanceError || transfersError) && (
