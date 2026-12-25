@@ -1,8 +1,7 @@
 # Gladtip
 
 Gladtip is a token on Solana for tipping people whose posts, work and ideas you enjoy.
-The site currently runs on **Devnet**, where tokens have no value
-and the test token still carries its old name, LIKE.
+The site currently runs on **Devnet**, where tokens have no value.
 
 ## What the site does
 
