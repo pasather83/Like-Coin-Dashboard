@@ -1,7 +1,7 @@
 import { PublicKey, clusterApiUrl } from '@solana/web3.js'
 
 // Every VITE_ value is published in the site's code. Never put a private key here.
-const DEVNET_MINT = '3Nx5eK8sZd8Sqa6fVqkwEP3j9Dt2PwkqctGBYHTaeyQT'
+const DEVNET_MINT = '3wbHHph78KM1ZGVb1J9fkEcfbc2pX7PvMRyixWyDV8pp'
 const env = import.meta.env
 
 export const NETWORK = env.VITE_SOLANA_NETWORK || 'devnet'
