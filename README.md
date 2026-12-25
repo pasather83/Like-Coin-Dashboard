@@ -32,3 +32,10 @@ build refuses to start without a mainnet token address and an RPC provider addre
 `scripts/launch-token.mjs` creates the final token: 1 billion coins, minting permanently
 off, no freezing. It only simulates unless you add `--send`, and uses Devnet by default.
 Keep the wallet file outside this repository.
+
+## Devnet rehearsals
+
+These scripts only work on Devnet and only simulate unless you add `--send`.
+
+- `scripts/send-test-tokens.mjs` sends test GLADTIP to a wallet.
+- `scripts/rehearse-lock.mjs` runs the planned founder lock with Jupiter Lock, squeezed into about 5 minutes.
