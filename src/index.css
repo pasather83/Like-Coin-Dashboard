@@ -1,30 +1,83 @@
 @import "tailwindcss";
+@import "@fontsource-variable/gabarito";
+@import "@fontsource-variable/instrument-sans";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-gold: #ffd21f;
-  --color-ink: #17150f;
-  --color-paper: #faf8f1;
-  --color-panel: #24211a;
+  --font-display: "Gabarito Variable", system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --ease-spring: linear(0, 0.36 9%, 0.88 21%, 1.1 31%, 1.13 38%, 1.03 56%, 0.99 70%, 1);
 }
 
-html { color-scheme: light; }
-html.dark { color-scheme: dark; }
-
-body {
-  @apply min-h-screen bg-paper text-ink dark:bg-ink dark:text-paper;
-  font-family: system-ui, sans-serif;
+:root {
+  color-scheme: light;
+  --page: #edf0f4;
+  --surface: #ffffff;
+  --ink: #12151c;
+  --muted: #565e6d;
+  --line: #d5dae2;
+  --cobalt: #2b3fff;
+  --on-cobalt: #ffffff;
+  --yellow: #ffd400;
 }
+.dark {
+  color-scheme: dark;
+  --page: #0e1118;
+  --surface: #191d27;
+  --ink: #f1f3f8;
+  --muted: #a3abbb;
+  --line: #303645;
+  --cobalt: #93a0ff;
+  --on-cobalt: #0e1118;
+}
+
+body { min-height: 100vh; background: var(--page); color: var(--ink); font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+a, button, input, summary { outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--cobalt); }
 
 @layer components {
-  .card { @apply min-w-0 rounded-2xl border border-black/10 bg-white p-6 dark:border-white/10 dark:bg-panel; }
-  .field { @apply w-full rounded-lg border border-black/25 bg-transparent px-3 py-2 dark:border-white/30; }
-  .primary { @apply cursor-pointer rounded-lg bg-gold px-5 py-3 font-bold text-ink disabled:cursor-not-allowed disabled:opacity-50; }
+  .panel { min-width: 0; border-radius: 2rem; background: var(--surface); padding: clamp(1.4rem, 3vw, 2.25rem); }
+  .muted { color: var(--muted); }
+  .title { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 750; line-height: 1.05; letter-spacing: -0.02em; }
+  .field {
+    width: 100%; min-height: 3.5rem; border-radius: 1rem; border: 1.5px solid var(--line);
+    background: var(--page); padding: 0 1.1rem; font-size: 1.05rem;
+  }
+  .button {
+    display: inline-flex; min-height: 3.5rem; align-items: center; justify-content: center; border-radius: 1.1rem;
+    padding: 0 1.5rem; font-weight: 700; cursor: pointer; transition: transform .35s var(--ease-spring);
+  }
+  .button:active { transform: scale(.96); }
+  .button:disabled { cursor: not-allowed; opacity: .5; }
+  .button-main { background: var(--cobalt); color: var(--on-cobalt); }
+  .button-quiet { border: 1.5px solid var(--line); }
 }
 
-/* The wallet library ships its own purple button. */
-.wallet-adapter-button-trigger, .wallet-adapter-button-trigger:not([disabled]):hover {
-  background: var(--color-gold);
-  color: var(--color-ink);
+/* Hero: a thumb you can actually press. */
+.hero { background: var(--yellow); color: #12151c; border-radius: 2.25rem; overflow: hidden; }
+.hero-title { font-size: clamp(3.4rem, 10.5vw, 9rem); font-weight: 850; line-height: .86; letter-spacing: -0.03em; }
+.thumb { position: relative; display: grid; place-items: center; cursor: pointer; touch-action: manipulation; user-select: none; }
+.thumb:focus-visible { outline-color: #12151c; border-radius: 2rem; }
+.thumb svg { width: min(100%, 24rem); transform: rotate(-9deg); transform-origin: 40% 85%; transition: transform .55s var(--ease-spring); }
+.thumb:hover svg { transform: rotate(-3deg); }
+.thumb:active svg { transform: rotate(-20deg) scale(.9); transition-duration: .08s; }
+.pop {
+  position: absolute; top: 18%; left: var(--x); font-family: var(--font-display); font-size: 2.6rem; font-weight: 850;
+  color: #2b3fff; pointer-events: none; animation: pop .9s ease-out forwards;
+}
+@keyframes pop {
+  from { opacity: 1; transform: translateY(30%) scale(.5); }
+  35% { opacity: 1; transform: translateY(-40%) scale(1.15); }
+  to { opacity: 0; transform: translateY(-190%) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* The wallet library ships its own button and dialog styles. */
+.wallet-adapter-dropdown .wallet-adapter-button-trigger,
+.wallet-adapter-dropdown .wallet-adapter-button-trigger:not([disabled]):hover {
+  height: 3rem; border-radius: 1rem; background: var(--ink); color: var(--page); font-family: var(--font-sans); padding: 0 1.1rem;
 }

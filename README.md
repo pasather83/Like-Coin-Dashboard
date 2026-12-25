@@ -10,6 +10,7 @@ The site currently runs on **Devnet**, where tokens have no value.
 - Connects a visitor's own Solana wallet
 - Shows their LIKE balance and recent transfers
 - Sends LIKE to another wallet, approved in the visitor's wallet
+- Creates tip links that open the site with a wallet address filled in
 - Shows supply, minting and freezing status read live from Solana
 
 ## Run it

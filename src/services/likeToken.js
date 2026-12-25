@@ -53,7 +53,7 @@ export const parseRecipient = (text, sender) => {
   if (!PublicKey.isOnCurve(recipient.toBytes()) || recipient.equals(LIKE_MINT)) {
     throw new Error('Enter a personal wallet address, not a token or program address.')
   }
-  if (recipient.equals(sender)) throw new Error('That is your own wallet.')
+  if (sender && recipient.equals(sender)) throw new Error('That is your own wallet.')
   return recipient
 }
 

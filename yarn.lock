@@ -390,6 +390,16 @@
     "@eslint/core" "^0.13.0"
     levn "^0.4.1"
 
+"@fontsource-variable/gabarito@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource-variable/gabarito/-/gabarito-5.3.1.tgz#ab51b5fbefbce0b91e2a91a6ca8a23963d630f1b"
+  integrity sha512-jQLTDOGzJ/45XxKIVjtjzznNn9Q2f5X8LAYkFTrjP0jPd9BYL6RAxTkbLUCQ6r5S0z0Ebmvjqw9654qzN96EHQ==
+
+"@fontsource-variable/instrument-sans@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource-variable/instrument-sans/-/instrument-sans-5.3.1.tgz#8da08fbe73e953d973e8271b5fbe4b438e7eae61"
+  integrity sha512-wzGCv+XcXpLmEGHols6perKNHgP9yzf4Qvrr2Q7z10wb2SxAHmYJDsVzXSGhBrabKMalfFHBC0zOIL6MiGkK9A==
+
 "@humanfs/core@^0.19.1":
   version "0.19.1"
   resolved "https://registry.npmjs.org/@humanfs/core/-/core-0.19.1.tgz"
