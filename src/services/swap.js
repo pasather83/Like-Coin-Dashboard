@@ -4,7 +4,8 @@ import { IS_MAINNET, TOKEN_MINT } from '../config'
 import { fetchBalance } from './token'
 
 // Swaps go through Raydium's public pools. Raydium finds the route and prepares the transaction,
-// this site checks it, and the visitor's own wallet signs it. Gladtip adds no fee.
+// this site checks it, and the visitor's own wallet signs it. Gladtip adds no fee,
+// but the treasury owns the launch pool's deposit, so it earns most of that pool's 0.25% fee.
 const NET = IS_MAINNET ? '' : '-devnet'
 const TRADE = `https://transaction-v1${NET}.raydium.io`
 const POOLS = `https://api-v3${NET}.raydium.io`

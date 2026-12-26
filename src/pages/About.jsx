@@ -7,7 +7,8 @@ const STEPS = [
 ]
 const QUESTIONS = [
   ['What is GLADTIP for?', 'It is a coin for saying thank you online. A like gives the person who made something nothing. A tip gives them a coin they can keep, pass on or swap.'],
-  ['Does Gladtip take a cut?', 'No. The person gets the full tip. You pay Solana’s small network fee in SOL, plus a one-time account cost if they have never held GLADTIP. Swaps also pay the trading pool’s fee.'],
+  ['Does Gladtip take a cut?', 'Not from tips. The person gets the full tip. You pay Solana’s small network fee in SOL, plus a one-time account cost if they have never held GLADTIP. '
+    + `Swaps are different: the GLADTIP trading pool charges 0.25%, and ${IS_MAINNET ? 'most' : 'after launch most'} of that goes to the Gladtip treasury.`],
   ['Can Gladtip touch my coins?', 'No. Your wallet approves every tip and swap, and this site never asks for your private key or recovery phrase. Never share those with anyone.'],
   ['Who can see my tips?', 'Everyone. Solana is public, so amounts, wallet addresses and notes can be read by anyone and cannot be deleted.'],
   ['What if I send a tip to the wrong address?', 'It cannot be reversed. Check the address before you approve.'],

@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { useConnection, useWallet } from '@solana/wallet-adapter-react'
 import { useWalletModal } from '@solana/wallet-adapter-react-ui'
+import { IS_MAINNET } from '../config'
 import { useLoad } from '../hooks/useLoad'
 import { useSend } from '../hooks/useSend'
 import { GLADTIP, MAX_FEE, OTHERS, SOL, buildSwap, fetchCoinBalance, fetchQuote } from '../services/swap'
@@ -158,7 +159,7 @@ export const SwapCard = ({ onSwapped }) => {
       <button className="button button-main" disabled={sending || (publicKey && Boolean(blocked))}>
         {!publicKey ? 'Connect a wallet' : sending ? 'Waiting for your wallet and Solana…' : blocked || (buying ? 'Buy GLADTIP' : 'Sell GLADTIP')}
       </button>
-      <p className="muted text-sm">You approve every swap in your own wallet. Raydium provides the price and prepares the swap. Gladtip adds no fee.</p>
+      <p className="muted text-sm">You approve every swap in your own wallet. Raydium provides the price and prepares the swap. Gladtip adds no fee. The GLADTIP pool charges 0.25%, and {IS_MAINNET ? 'most' : 'after launch most'} of that goes to the Gladtip treasury.</p>
     </form>
   )
 }
