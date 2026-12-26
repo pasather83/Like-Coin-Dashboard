@@ -33,7 +33,7 @@ export const Token = ({ mint, mintError }) => {
           </div>
         </div>
         <dl className="flex flex-wrap gap-x-8 gap-y-3">
-          <Stat label="Status">{trading ? 'Trading' : 'Not trading yet'}</Stat>
+          <Stat label="Status">{trading ? 'Trading' : IS_MAINNET ? 'Not trading yet' : 'Test trading only'}</Stat>
           <Stat label="Network">{IS_MAINNET ? 'Mainnet' : 'Devnet'}</Stat>
           <Stat label="Supply">{mint ? count(Number(mint.supply) / 10 ** mint.decimals) : '–'}</Stat>
           <Stat label="Holders">{holderCount === null ? '–' : count(holderCount)}</Stat>

@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { useWallet } from '@solana/wallet-adapter-react'
 import { toast } from 'react-toastify'
-import { parseRecipient } from '../services/token'
+import { cleanText, parseRecipient } from '../services/token'
 import { parseAmount } from '../utils/amount'
-import { makeTipLink } from '../utils/tipLink'
+import { NAME_LIMIT, makeTipLink } from '../utils/tipLink'
 
 export const TipLink = () => {
   const { publicKey } = useWallet()
   const [typed, setTyped] = useState(null)
   const [amount, setAmount] = useState('')
+  const [name, setName] = useState('')
   const [link, setLink] = useState('')
   const address = typed ?? publicKey?.toBase58() ?? ''
 
@@ -18,7 +19,7 @@ export const TipLink = () => {
     try {
       const recipient = parseRecipient(address).toBase58()
       if (amount.trim()) parseAmount(amount, 9)
-      url = makeTipLink(recipient, amount.trim())
+      url = makeTipLink(recipient, amount.trim(), cleanText(name, NAME_LIMIT))
     } catch (err) {
       toast.error(err.message)
       return
@@ -35,10 +36,14 @@ export const TipLink = () => {
   return (
     <form onSubmit={create} className="panel grid content-start gap-4">
       <h2 className="heading">Get tipped</h2>
-      <p className="muted">Make a link for your bio or posts. It opens this page with your address filled in.</p>
+      <p className="muted">Make a link for your bio or posts. It opens this page with your address filled in and shows your recent tips.</p>
       <label className="grid gap-2 font-medium">
         Your wallet
         <input className="field" value={address} onChange={(e) => { setTyped(e.target.value); setLink('') }} autoComplete="off" spellCheck="false" required />
+      </label>
+      <label className="grid gap-2 font-medium">
+        Name to show (optional)
+        <input className="field" value={name} onChange={(e) => { setName(e.target.value); setLink('') }} maxLength={NAME_LIMIT} autoComplete="nickname" />
       </label>
       <label className="grid gap-2 font-medium">
         Amount (optional)

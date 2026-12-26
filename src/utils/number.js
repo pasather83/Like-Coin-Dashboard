@@ -8,4 +8,6 @@ export const price = (n) => {
   return `$${n.toLocaleString('en-US', { maximumSignificantDigits: 4, maximumFractionDigits: 12 })}`
 }
 export const percent = (n) => (Number.isFinite(n) ? `${n > 0 ? '+' : ''}${n.toFixed(2)}%` : '–')
+// A coin amount rounded for reading. Use formatAmount where every digit matters.
+export const coins = (n) => (Number.isFinite(n) ? n.toLocaleString('en-US', n >= 1000 ? { maximumFractionDigits: 0 } : { maximumSignificantDigits: 5 }) : '–')
 export const shorten = (address) => `${address.slice(0, 4)}…${address.slice(-4)}`

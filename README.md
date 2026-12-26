@@ -8,6 +8,8 @@ The site currently runs on **Devnet**, where tokens have no value.
 - Connects a visitor's own Solana wallet, or signs them in with Google or Facebook (MetaMask Embedded Wallets)
 - Shows their balance and recent transfers
 - Sends a tip to another wallet, approved in the visitor's wallet
+- Lets a tip carry a short public note, stored on Solana
+- Buys and sells GLADTIP for SOL and USDC (plus USDT, JUP and BONK on mainnet) through Raydium's public pools. The site checks each prepared swap before the wallet signs it
 - Creates tip links that open the site with a wallet address filled in
 - Shows supply, minting and freezing status read live from Solana
 - Shows holders, token safety and live Solana prices (Jupiter and GeckoTerminal)
@@ -22,7 +24,7 @@ yarn dev
 ## Settings
 
 See `.env.example`. With no settings it uses the Devnet test token. The mainnet
-build refuses to start without a mainnet token address and an RPC provider address.
+build refuses to start without a mainnet token address and an RPC provider address. Buying stays closed on mainnet until `VITE_TRADING=on`.
 
 **Never put a private key in a `VITE_` setting.** Vite publishes those values in the site's code.
 

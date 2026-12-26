@@ -11,11 +11,13 @@ import ErrorBoundary from './components/ErrorBoundary'
 import { Icon, Mark } from './components/Icon'
 import { ThemeToggle } from './components/ThemeToggle'
 import { WalletButton } from './components/WalletButton'
+import { About } from './pages/About'
+import { Buy } from './pages/Buy'
 import { Markets } from './pages/Markets'
 import { Tip } from './pages/Tip'
 import { Token } from './pages/Token'
 
-const PAGES = [['tip', 'Tip'], ['token', 'Token'], ['markets', 'Markets']]
+const PAGES = [['tip', 'Tip'], ['buy', 'Buy'], ['token', 'Token'], ['markets', 'Markets'], ['about', 'About']]
 const loadMarket = (signal) => fetchTokens(MARKET_TOKENS, signal)
 
 function App() {
@@ -46,8 +48,10 @@ function App() {
         <main className="mx-auto grid max-w-6xl gap-4 p-4 md:p-6">
           <ErrorBoundary key={page}>
             {page === 'tip' && <Tip wallet={wallet} mint={mint} market={market} />}
+            {page === 'buy' && <Buy onSwapped={wallet.refresh} />}
             {page === 'token' && <Token mint={mint} mintError={mintError} />}
             {page === 'markets' && <Markets market={market} />}
+            {page === 'about' && <About />}
           </ErrorBoundary>
         </main>
         <footer className="muted mx-auto max-w-6xl px-4 text-sm md:px-6">Gladtip is not an investment product and nothing here is financial advice.</footer>

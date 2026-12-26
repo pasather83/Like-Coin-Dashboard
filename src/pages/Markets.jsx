@@ -11,7 +11,7 @@ export const Markets = ({ market }) => {
     <>
       <div>
         <h1 className="page-title">Solana markets</h1>
-        <p className="muted mt-1">Live prices for well-known Solana tokens. Gladtip is not trading yet, so it is not in this list.</p>
+        <p className="muted mt-1">Live prices for well-known Solana tokens. GLADTIP is not one of them.</p>
       </div>
       {token && <TokenMarket token={token} />}
       <section className="panel">
