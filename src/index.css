@@ -77,3 +77,5 @@ html:not(.dark) :focus-visible { outline-color: var(--ink); }
 .wallet-adapter-dropdown .wallet-adapter-button-trigger:not([disabled]):hover {
   height: 2.75rem; border-radius: .75rem; background: var(--raised); color: var(--ink); font-family: var(--font-sans); font-size: 1rem; padding: 0 1rem;
 }
+/* "Detected" only makes sense for wallets that are installed. */
+.wallet-adapter-modal-list .wallet-adapter-button:has(img[alt^="Continue with"]) span { display: none; }

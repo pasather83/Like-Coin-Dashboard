@@ -5,7 +5,7 @@ The site currently runs on **Devnet**, where tokens have no value.
 
 ## What the site does
 
-- Connects a visitor's own Solana wallet
+- Connects a visitor's own Solana wallet, or signs them in with Google or Facebook (MetaMask Embedded Wallets)
 - Shows their balance and recent transfers
 - Sends a tip to another wallet, approved in the visitor's wallet
 - Creates tip links that open the site with a wallet address filled in

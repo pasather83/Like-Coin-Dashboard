@@ -4,6 +4,10 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  resolve: { alias: { buffer: 'buffer/', process: 'process/browser' } },
+  resolve: { alias: [
+    // Some packages write these names with a trailing slash.
+    { find: /^buffer\/?$/, replacement: 'buffer/' },
+    { find: /^process\/?$/, replacement: 'process/browser.js' },
+  ] },
   define: { 'process.env': {}, global: 'globalThis' },
 })

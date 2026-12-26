@@ -24,10 +24,12 @@
     "@solana/wallet-adapter-trust": "^0.1.17",
     "@solana/web3.js": "^1.43.0",
     "@vercel/analytics": "^1.5.0",
+    "@web3auth/no-modal": "11.5.1",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-toastify": "^11.0.5",
-    "tailwindcss": "^4.1.10"
+    "tailwindcss": "^4.1.10",
+    "viem": "^2.58.15"
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",
