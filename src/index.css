@@ -79,3 +79,9 @@ html:not(.dark) :focus-visible { outline-color: var(--ink); }
 }
 /* "Detected" only makes sense for wallets that are installed. */
 .wallet-adapter-modal-list .wallet-adapter-button:has(img[alt^="Continue with"]) span { display: none; }
+
+/* The library's wallet list has no place for a note, so add it here. */
+.wallet-adapter-modal-wrapper:has(img[alt^="Continue with"])::after {
+  content: "Google and Facebook create two separate wallets. Use the same one each time.";
+  padding: 0 1.5rem 1.5rem; color: #c3cad6; font-size: .95rem; line-height: 1.4; text-align: center;
+}

@@ -3,6 +3,7 @@ import { useConnection, useWallet } from '@solana/wallet-adapter-react'
 import { useWalletModal } from '@solana/wallet-adapter-react-ui'
 import { toast } from 'react-toastify'
 import { explorerUrl } from '../config'
+import { SocialWalletAdapter } from '../services/SocialWalletAdapter'
 import { buildTransfer, parseRecipient } from '../services/token'
 import { formatAmount, parseAmount } from '../utils/amount'
 import { readTipLink } from '../utils/tipLink'
@@ -13,7 +14,7 @@ const TxLink = ({ signature, children }) => (
 
 export const SendTip = ({ balance, decimals, onSent }) => {
   const { connection } = useConnection()
-  const { publicKey, sendTransaction } = useWallet()
+  const { publicKey, sendTransaction, wallet } = useWallet()
   const { setVisible } = useWalletModal()
   const [link] = useState(() => readTipLink(window.location.search))
   const [to, setTo] = useState(link.to)
@@ -85,6 +86,9 @@ export const SendTip = ({ balance, decimals, onSent }) => {
       <button className="button button-main" formNoValidate={!publicKey} disabled={sending || (publicKey && (!ready || balance === 0n))}>
         {!publicKey ? 'Connect a wallet to send' : sending ? 'Waiting for confirmation…' : balance === 0n ? 'You have no GLADTIP yet' : 'Send tip'}
       </button>
+      {publicKey && balance === 0n && wallet?.adapter instanceof SocialWalletAdapter && (
+        <p className="font-medium">Expected a balance? Google and Facebook open two separate wallets, so try the other one.</p>
+      )}
       <p className="muted text-sm">You approve every tip in your own wallet. Solana charges a small fee in SOL.</p>
     </form>
   )
