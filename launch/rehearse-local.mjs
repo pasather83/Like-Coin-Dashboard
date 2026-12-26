@@ -51,7 +51,7 @@ const send = (instructions, ...signers) => { const t = new Transaction().add(...
 const amount = (mint, owner) => { const a = svm.getAccount(P.tokensOf(mint, owner)); return a ? AccountLayout.decode(Buffer.from(a.data)).amount : 0n }
 
 const payer = Keypair.generate(), philip = Keypair.generate(), barney = Keypair.generate(), robbie = Keypair.generate(), buyer = Keypair.generate(), stranger = Keypair.generate()
-const START_SOL = 3.5
+const START_SOL = 17.5
 svm.airdrop(payer.publicKey, BigInt(START_SOL * LAMPORTS_PER_SOL))
 for (const k of [philip, barney, robbie, stranger]) svm.airdrop(k.publicKey, BigInt(LAMPORTS_PER_SOL))
 svm.airdrop(buyer.publicKey, 10n * BigInt(LAMPORTS_PER_SOL))
@@ -148,7 +148,7 @@ sendsAllowed = Infinity
 check('running it again only adds the missing lock', (await launch.run('pool', yes)).length === 1)
 const vaults = { coins: launch.pool.vault(launch.mint), sol: launch.pool.vault(NATIVE_MINT) }
 const inVault = (v) => AccountLayout.decode(Buffer.from(svm.getAccount(v).data)).amount
-check('it holds 100M coins and 3 SOL', inVault(vaults.coins) === POOL_COINS && inVault(vaults.sol) === POOL_SOL)
+check('it holds 100M coins and 17 SOL', inVault(vaults.coins) === 100_000_000n * UNIT && inVault(vaults.sol) === 17n * BigInt(LAMPORTS_PER_SOL))
 check('running it again does nothing', (await launch.run('pool', yes)).length === 0)
 check('the treasury owns the fee certificate', amount(launch.certificate, launch.shared.treasury) === 1n)
 check('the launch wallet has no coins or pool shares', amount(launch.mint, payer.publicKey) === 0n && amount(launch.pool.lpMint, payer.publicKey) === 0n)
@@ -170,7 +170,7 @@ await send([
   swap(NATIVE_MINT, LAMPORTS_PER_SOL),
 ], buyer)
 const bought = amount(launch.mint, buyer.publicKey)
-check(`1 SOL buys about 25M coins (${coins(bought)})`, bought > 24_900_000n * UNIT && bought < 25_000_000n * UNIT)
+check(`1 SOL buys about 5.5M coins (${coins(bought)})`, bought > 5_530_000n * UNIT && bought < 5_550_000n * UNIT)
 goTo(now() + 60)
 await send([swap(launch.mint, bought)], buyer)
 check(`selling them back returns ${sol(amount(NATIVE_MINT, buyer.publicKey))}`, amount(NATIVE_MINT, buyer.publicKey) > 990_000_000n)
@@ -217,5 +217,5 @@ for (const month of [0, 1, 11, 12, 13, 24, 36, 48, 60]) {
 check('every locked coin was released in the end', launch.locks.every((l) => collected[l.name] === l.terms.total))
 await launch.check(() => {})
 check('the final check still agrees with the plan', true)
-console.log(`\n${passed} checks passed. Launch cost ${spent.toFixed(4)} SOL including the 3 SOL deposit. Largest transaction ${largest} of 1,232 bytes.`)
+console.log(`\n${passed} checks passed. Launch cost ${spent.toFixed(4)} SOL including the 17 SOL deposit. Largest transaction ${largest} of 1,232 bytes.`)
 process.exit()

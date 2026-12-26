@@ -22,7 +22,7 @@ export const MONTH = 2_629_800 // one twelfth of 365.25 days, in seconds
 // The split the founders agreed. Changing it means changing this file, which should mean another review.
 const FOUNDERS = { Philip: 120n * M, Barney: 40n * M, Robbie: 40n * M }
 export const POOL_COINS = 100n * M
-export const POOL_SOL = 3n * SOL
+export const POOL_SOL = 17n * SOL
 const FIRST_USERS = 50n * M
 const TEST_MONEY = SOL / 100n // sent to the treasury for the founders' two test payments
 const WALLETS = { treasury: 0, community: 1, firstUsers: 2, contributors: 3 }

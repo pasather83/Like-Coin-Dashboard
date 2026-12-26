@@ -21,7 +21,7 @@ Needs Node 18 or newer. Keep this folder out of OneDrive, Dropbox and GitHub onc
 
 1. `npm ci`
 2. Copy `plan.example.json` to `plan.json` and fill it in. Use a new wallet for each founder.
-3. `node launch.mjs new-wallet`, then fund that address with about 3.5 SOL.
+3. `node launch.mjs new-wallet`, then fund that address with about 17.5 SOL.
 4. For mainnet, set `GLADTIP_RPC` to a private Solana connection.
 
 ## Run
@@ -51,7 +51,7 @@ Run each step without `--send` first and compare every address with the founders
 | 400M | Shared wallet: community | 60 monthly parts |
 | 50M | Shared wallet: contributors | Nothing for 12 months, then 24 monthly parts |
 | 50M | Shared wallet: first users | Not locked; needs 2 of 3 approvals |
-| 100M | Raydium pool, with 3 SOL | Deposit locked forever |
+| 100M | Raydium pool, with 17 SOL | Deposit locked forever |
 
 A month is 30.4375 days. No lock can be cancelled or redirected. The first part arrives one month after the quiet period ends.
 
